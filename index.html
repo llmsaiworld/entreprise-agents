@@ -1,0 +1,97 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Entreprise Agents Oussama</title><meta name="theme-color" content="#07111f">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#07111f;color:#eef4ff}
+header{padding:14px 18px;background:linear-gradient(90deg,#0b1d33,#123);border-bottom:2px solid #f5b942;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:clamp(19px,3vw,30px)} .sub{color:#bcd;font-size:13px;margin-top:3px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:#0e2238;border:1px solid #245;border-radius:14px;padding:9px 14px;text-align:center}.stat b{font-size:20px;color:#ffd166;display:block}.stat span{font-size:11px;color:#abc}
+main{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;padding:14px;max-width:1500px;margin:auto}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:#0b1a2c;border:1px solid #1e3a55;border-radius:18px;padding:14px}
+#scene{position:relative;height:560px;overflow:hidden;border-radius:16px;background:linear-gradient(#10263f 0 42%,#1a344d 42% 100%);perspective:900px}
+@media(max-width:600px){#scene{height:480px}}
+.floor{position:absolute;left:-10%;right:-10%;bottom:-12%;height:62%;background:repeating-linear-gradient(90deg,#24455f 0 58px,#1d3a50 58px 116px),repeating-linear-gradient(0deg,#24455f 0 58px,#1d3a50 58px 116px);transform:rotateX(58deg);transform-origin:bottom;opacity:.85}
+.wall{position:absolute;top:16px;left:50%;transform:translateX(-50%);background:#0a1828cc;border:1px solid #f5b942;border-radius:14px;padding:8px 16px;text-align:center;font-weight:700;color:#ffd166;white-space:nowrap;font-size:clamp(12px,2vw,17px)}
+.desk{position:absolute;width:104px;transform:translate(-50%,-50%);text-align:center;cursor:pointer;transition:.2s;background:none;border:0;color:inherit;padding:0}
+.desk:hover,.desk.sel{transform:translate(-50%,-54%) scale(1.09)}
+.robot{width:52px;height:52px;margin:auto;border-radius:16px;background:linear-gradient(145deg,var(--c),#12263c);border:2px solid #fff3;display:grid;place-items:center;font-size:27px;box-shadow:0 10px 18px #0008;position:relative}
+.robot:after{content:"";position:absolute;top:-11px;left:50%;width:3px;height:11px;background:#cfe}.robot:before{content:"";position:absolute;top:-16px;left:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:var(--c)}
+.table{height:20px;background:linear-gradient(#8a5a2b,#5d3b18);border-radius:5px;margin:5px 4px 0;box-shadow:0 12px 12px #0007;position:relative}
+.table:before{content:"💻";position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:19px}
+.name{font-size:11px;font-weight:700;margin-top:4px;text-shadow:0 2px 4px #000}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#64748b;margin-right:3px}.on .dot{background:#22c55e;box-shadow:0 0 8px #22c55e}
+.owner .robot{width:66px;height:66px;font-size:35px;border-color:#f5b942}.owner .name{color:#ffd166;font-size:13px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.chip{border:1px solid var(--c);color:#fff;background:#10263f;border-radius:999px;padding:7px 11px;cursor:pointer;font-size:13px}.chip.sel{background:var(--c);color:#07111f;font-weight:800}
+button.act{background:#f5b942;color:#111;border:0;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer}
+#chat{height:300px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px}
+.msg{max-width:88%;padding:9px 12px;border-radius:14px;line-height:1.45;font-size:14px;white-space:pre-wrap}.me{align-self:flex-end;background:#14532d}.them{align-self:flex-start;background:#162f49}.who{font-size:11px;color:#9fb6cc;margin-bottom:3px;font-weight:700}
+.row{display:flex;gap:8px;margin-top:10px}input,textarea{flex:1;background:#07111f;color:#fff;border:1px solid #2b4a68;border-radius:12px;padding:11px;font:inherit}
+label{font-size:12px;color:#abc}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+h2{margin:2px 0 10px;font-size:19px}.mission{color:#c7d7ea;line-height:1.5;font-size:14px}.kpi{color:#ffd166;font-size:13px;margin-top:6px}
+.tabs{display:flex;gap:8px;margin-bottom:10px}.tabs button{flex:1;padding:10px;border-radius:12px;border:1px solid #2b4a68;background:#10263f;color:#fff;font-weight:700;cursor:pointer}.tabs button.sel{background:#f5b942;color:#111}
+</style></head><body>
+<header><div><h1>🚀 Entreprise Agents Oussama</h1><div class="sub">Owner: Oussama Mansouri · Leader: NOVA · 10 agents · hors Fondanord</div></div>
+<div class="stats"><div class="stat"><b id="rev">0 MAD</b><span>Revenu réel</span></div><div class="stat"><b id="sales">0</b><span>Ventes</span></div><div class="stat"><b>5/10</b><span>Agents actifs</span></div></div></header>
+<main>
+<section class="card"><div id="scene"><div class="floor"></div><div class="wall">OBJECTIF: vendre des systèmes digitaux · zéro dirham de poche</div></div>
+<div class="chips" id="chips"></div>
+<p class="mission"><b>Milestone:</b> première vente — prospection → réponse écrite → paiement → livraison → client satisfait.<br>Produit en cours: <b>Gestion EPI 199/499 MAD</b>, essai 30 jours. Prix par an ou par mois: en attente de la décision d'Oussama, rien n'est envoyé à l'extérieur.</p></section>
+<section class="card">
+<div class="tabs"><button id="tabChat" class="sel" onclick="mode('chat')">💬 Chat agent</button><button id="tabReu" onclick="mode('reunion')">🤝 Réunion</button></div>
+<h2 id="title"></h2><div class="mission" id="mission"></div><div class="kpi" id="kpi"></div>
+<div id="chat"></div>
+<div class="row"><input id="inp" placeholder="Écris en Darija ou français…" onkeydown="if(event.key==='Enter')send()"><button class="act" onclick="send()">Envoyer</button></div>
+<hr style="border-color:#1e3a55;margin:16px 0">
+<h2>💰 Argent (réel uniquement)</h2><div class="grid2">
+<label>Revenu MAD<input id="revIn" type="number" min="0" value="0"></label>
+<label>Ventes<input id="salesIn" type="number" min="0" value="0"></label></div>
+<div class="row"><button class="act" onclick="saveMoney()">Enregistrer</button></div>
+<p class="mission">Oussama ne s'occupe que de l'argent entré/sorti. Les agents se coordonnent entre eux, NOVA rapporte.</p>
+</section></main>
+<script>
+const A=[
+["nova","NOVA — Leader","#f5b942","🚀",1,"Distribuer les missions, relire le travail des agents, tenir les réunions et rapporter à Oussama.","Rapports clairs; 0 décision importante sans Oussama",50,20],
+["prospection","Prospection","#2dd4bf","🔎",1,"Trouver des entreprises et clients potentiels, les classer et expliquer pourquoi les cibler.","Prospects qualifiés / semaine; taux de réponse",16,38],
+["produit","Produit & Systèmes","#60a5fa","🛠️",1,"Construire et améliorer Gestion EPI, les templates et les systèmes white-label vendables.","Produits prêts à vendre; délai de livraison",38,38],
+["vente","Vente écrite","#f472b6","✉️",1,"Emails et messages de vente, réponses et relances — écrit uniquement, sans visage ni voix.","Conversations ouvertes; ventes conclues",62,38],
+["contenu","Contenu","#a78bfa","🎬",1,"Vidéos et publications, calendrier régulier sans doublons, trafic vers la boutique.","Croissance des abonnés; trafic",84,38],
+["design","Design","#fb7185","🎨",1,"Interfaces modernes et visuels produits complets, prêts à publier.","Visuels complets; conversion",16,66],
+["livraison","Livraison","#34d399","📦",0,"Installer le système chez le client, préparer ses comptes et son guide.","Clients activés; temps d'installation",34,66],
+["support","Support","#fbbf24","🎧",0,"Répondre aux clients par écrit et remonter les problèmes récurrents.","Temps de réponse; renouvellements",50,66],
+["veille","Veille & Data","#38bdf8","📊",0,"Marchés, concurrents, prix et opportunités réelles, avec sources.","Opportunités réelles; décisions sur preuves",66,66],
+["qualite","Qualité & Preuves","#4ade80","✅",0,"Tester avant toute livraison: « ça marche » seulement avec une preuve.","0 livraison sans preuve; 0 donnée perdue",82,66],
+["finance","Finance","#facc15","💰",0,"Suivre revenus et dépenses en MAD, abonnements et renouvellements.","Revenu; aucun renouvellement perdu",86,88]
+].map(x=>({slug:x[0],name:x[1],color:x[2],icon:x[3],active:!!x[4],mission:x[5],kpi:x[6],x:x[7],y:x[8]}));
+let sel=A[1], view='chat';
+const store=JSON.parse(localStorage.getItem('ea')||'{"msgs":{},"rev":0,"sales":0}');
+function save(){localStorage.setItem('ea',JSON.stringify(store));rev.textContent=store.rev+' MAD';sales.textContent=store.sales;revIn.value=store.rev;salesIn.value=store.sales}
+const scene=document.getElementById('scene');
+function desk(a,owner){const b=document.createElement('button');b.className='desk '+(a.active?'on':'')+(owner?' owner':'');b.style.cssText=`left:${a.x}%;top:${a.y}%;--c:${a.color}`;b.dataset.slug=a.slug;
+b.innerHTML=`<div class="robot">${a.icon}</div><div class="table"></div><div class="name"><span class="dot"></span>${a.name}</div>`;b.onclick=()=>select(a);scene.appendChild(b)}
+desk({name:'👑 Oussama — Owner',color:'#f5b942',icon:'👑',active:true,x:50,y:86,slug:'owner',mission:'Owner: décisions, prix, approbations, argent.',kpi:'Argent entré / sorti'},true);
+A.forEach(a=>desk(a));
+A.forEach(a=>{const c=document.createElement('button');c.className='chip';c.style.setProperty('--c',a.color);c.textContent=a.icon+' '+a.name;c.dataset.slug=a.slug;c.onclick=()=>select(a);chips.appendChild(c)});
+function select(a){sel=a;view='chat';render()}
+function mode(m){view=m;render()}
+function render(){tabChat.classList.toggle('sel',view==='chat');tabReu.classList.toggle('sel',view==='reunion');
+document.querySelectorAll('.desk,.chip').forEach(e=>e.classList.toggle('sel',e.dataset.slug===sel.slug&&view==='chat'));
+if(view==='reunion'){title.textContent='🤝 Réunion — les 5 agents actifs + NOVA';mission.textContent='Oussama parle une fois, chaque agent répond depuis sa spécialité, NOVA conclut avec les décisions.';kpi.textContent=''}
+else{title.textContent=sel.icon+' '+sel.name+(sel.active?' · actif':' · en attente');mission.textContent=sel.mission;kpi.textContent='KPI: '+sel.kpi}
+const key=view==='reunion'?'reunion':sel.slug;const list=store.msgs[key]||[];
+chat.innerHTML=list.length?list.map(m=>`<div class="msg ${m.me?'me':'them'}"><div class="who">${m.who}</div>${m.text.replace(/</g,'&lt;')}</div>`).join(''):'<p class="mission">Aucun message. Écris ta première mission 👇</p>';
+chat.scrollTop=chat.scrollHeight}
+function reply(a,q){const base={prospection:"Je prépare la liste des entreprises cibles pour Gestion EPI avec les critères et le plan 7 jours. Aucun envoi sans l'accord d'Oussama/NOVA.",
+produit:"Je prépare la fiche Gestion EPI claire: problème papier, bénéfices, essai 30 jours, limites honnêtes. Prix 199/499 MAD, période à confirmer par Oussama.",
+vente:"Je prépare le premier message écrit, la relance J+3 et les réponses aux objections prix/confiance. Rien ne part sans approbation.",
+contenu:"Je prépare le plan de posts 7 jours, sans visage ni voix, pour amener du trafic vers l'offre.",
+design:"Je prépare le visuel moderne de l'offre: affiche claire, prix et essai 30 jours bien visibles.",
+nova:"Bien reçu Oussama. Je distribue aux agents actifs, je relis, et je te rapporte seulement l'argent entré/sorti et les décisions."};
+return (base[a.slug]||("Je suis en attente d'activation. Ma mission: "+a.mission))+"\n\nMission reçue: « "+q+" »"}
+function send(){const q=inp.value.trim();if(!q)return;inp.value='';
+const key=view==='reunion'?'reunion':sel.slug;store.msgs[key]=store.msgs[key]||[];
+store.msgs[key].push({me:true,who:'Oussama — Owner',text:q});save();render();
+setTimeout(()=>{if(view==='reunion'){A.filter(a=>a.active&&a.slug!=='nova').forEach(a=>store.msgs[key].push({who:a.name,text:reply(a,q)}));
+store.msgs[key].push({who:'NOVA — Leader',text:'Conclusion: on avance sur Gestion EPI, zéro dépense, aucun envoi externe sans ton accord. Revenu réel actuel: '+store.rev+' MAD, ventes: '+store.sales+'.'})}
+else store.msgs[key].push({who:sel.name,text:reply(sel,q)});save();render()},350)}
+function saveMoney(){store.rev=Math.max(0,+revIn.value||0);store.sales=Math.max(0,+salesIn.value||0);save();alert('Enregistré: '+store.rev+' MAD · '+store.sales+' vente(s)')}
+save();render();
+</script></body></html>
